@@ -1,7 +1,7 @@
 name: Build SP-SHERVAN PHONE
 on:
   push:
-    branches: [ main ]
+    branches: [ main, 'mc-26.2' ]
   workflow_dispatch:
 permissions:
   contents: write
@@ -20,14 +20,14 @@ jobs:
       - name: Upload CI artifact
         uses: actions/upload-artifact@v4
         with:
-          name: SP-SHERVAN-PHONE-26.3
+          name: SP-SHERVAN-PHONE-${{ github.ref_name }}
           path: build/libs/*.jar
           if-no-files-found: error
-      - name: Publish GitHub release
-        if: startsWith(github.event.head_commit.message, 'Publish release v0.1.0')
+      - name: Publish 26.3 GitHub release
+        if: github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'Publish release v0.1.0')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release create v0.1.0 build/libs/sp-shervan-phone-0.1.0.jar \
             --title "SP-SHERVAN PHONE 0.1.0 | Minecraft 26.3" \
-            --notes "First public 26.3 build. Includes the phone interface, P-key opening, app navigation, account-linked Shervan ID, and local contacts prototype. Messaging, calling, embedded Google/YouTube, camera capture, and server-wide contact sync are not implemented in this build."
+            --notes "First public 26.3 build."
