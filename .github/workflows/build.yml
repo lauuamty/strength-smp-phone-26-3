@@ -1,7 +1,7 @@
 name: Build SP-SHERVAN PHONE
 on:
   push:
-    branches: [ main, 'mc-26.2' ]
+    branches: [ main, 'mc-26.2', 'mc-26.1' ]
   workflow_dispatch:
 permissions:
   contents: write
@@ -39,3 +39,11 @@ jobs:
           gh release create v0.1.0-mc26.2 build/libs/sp-shervan-phone-0.1.0.jar \
             --title "SP-SHERVAN PHONE 0.1.0 | Minecraft 26.2" \
             --notes "Minecraft 26.2 build. Compiled successfully in GitHub Actions."
+      - name: Publish 26.1.2 GitHub release
+        if: github.ref == 'refs/heads/mc-26.1' && startsWith(github.event.head_commit.message, 'Publish release v0.1.0-mc26.1.2')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create v0.1.0-mc26.1.2 build/libs/sp-shervan-phone-0.1.0.jar \
+            --title "SP-SHERVAN PHONE 0.1.0 | Minecraft 26.1.2" \
+            --notes "Minecraft 26.1.2 build. Compiled successfully in GitHub Actions."
