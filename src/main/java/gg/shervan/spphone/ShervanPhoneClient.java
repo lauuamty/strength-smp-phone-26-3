@@ -24,7 +24,7 @@ public final class ShervanPhoneClient implements ClientModInitializer {
         ));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openPhone.consumeClick()) {
-                if (client.player != null && client.gui.screen() == null) {
+                if (client.player != null && client.screen == null) {
                     client.setScreenAndShow(new PhoneScreen());
                 }
             }
