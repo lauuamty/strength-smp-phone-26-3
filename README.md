@@ -77,5 +77,5 @@ PhoneLink is credited to **kagaries** where applicable. Any incorporated PhoneLi
 
 **SHERVAN SMP**  
 *Made for the community.*
-
+**FULL CREDITS TO LAUUAMTY CREATOR OF THIS MOD** 
 </div>
