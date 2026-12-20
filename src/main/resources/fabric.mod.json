@@ -8,5 +8,5 @@
   "license": "MIT",
   "environment": "client",
   "entrypoints": { "client": ["gg.shervan.spphone.ShervanPhoneClient"] },
-  "depends": { "fabricloader": ">=0.20.1", "minecraft": "26.3", "java": ">=25", "fabric-api": "*" }
+  "depends": { "fabricloader": ">=0.19.5", "minecraft": "26.2", "java": ">=25", "fabric-api": "*" }
 }
