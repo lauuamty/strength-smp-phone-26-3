@@ -2,84 +2,80 @@
 
 # SP-SHERVAN PHONE
 
-**A phone interface built for the Shervan SMP world.**
+### Your Shervan SMP phone. Right inside Minecraft.
 
-Minecraft Java · Fabric
+A sleek, dark-violet smartphone interface for Minecraft Java Edition.
 
-</div>
+**Fabric Mod** · **Shervan SMP**
 
 ---
 
-## THE PHONE
+[**DOWNLOAD LATEST RELEASES**](../../releases)
 
-SP-SHERVAN PHONE adds a dark AMOLED-inspired smartphone interface to Minecraft. Press **P** to open it, browse the app panels, and view your account-linked Shervan ID.
+</div>
 
-The interface uses a deep violet palette, rounded panels, and a modern phone layout.
+## Get the phone
 
-## DOWNLOADS
+Choose the download that matches your Minecraft version. Each version has its own JAR.
 
-| Minecraft version | Download | Build status |
-| --- | --- | --- |
-| 26.3 | [JAR](../../releases/tag/v0.1.0) | Compiled |
-| 26.2 | [JAR](../../releases/tag/v0.1.0-mc26.2) | Compiled |
-| 26.1.2 | [JAR](../../releases/tag/v0.1.0-mc26.1.2) | Compiled |
-| 1.21.11 | [JAR](../../releases/tag/v0.1.0-mc1.21.11) | Compiled |
+| Minecraft version | Download |
+|:--|:--|
+| **26.3** | [Download JAR](../../releases/tag/v0.1.0) |
+| **26.2** | [Download JAR](../../releases/tag/v0.1.0-mc26.2) |
+| **26.1.2** | [Download JAR](../../releases/tag/v0.1.0-mc26.1.2) |
+| **1.21.11** | [Download JAR](../../releases/tag/v0.1.0-mc1.21.11) |
 
-Each JAR is built for its listed Minecraft version. Do not install a JAR into a different game version.
+> **Important:** Install only the JAR made for your exact Minecraft version.
 
-## CURRENT FEATURE STATUS
+## Installation
 
-| Feature | Status |
-| --- | --- |
-| Phone frame, home screen and app navigation | Available |
-| Open with **P** | Available |
+1. Install **Minecraft Java Edition** and **Fabric Loader** for a supported version.
+2. Install the matching **Fabric API**.
+3. Download the SP-SHERVAN PHONE JAR for your Minecraft version from the table above.
+4. Move the JAR into your Minecraft `mods` folder.
+5. Start the game using your Fabric profile.
+6. Join a world and press **P** to open your phone.
+
+This release is client-side. Every player who wants to use the phone interface needs the mod installed.
+
+## Inside the phone
+
+- **Phone UI** — a dark AMOLED-inspired look with a violet theme.
+- **Home screen** — open and navigate the phone's app panels.
+- **Shervan ID** — view the identifier linked to your Minecraft account.
+- **Messages, Calls and Contacts** — interface previews.
+- **Google and YouTube** — interface previews.
+- **Photos and Cases** — planned phone features, not active services yet.
+- **Settings** — phone settings and project information.
+
+## Current release
+
+SP-SHERVAN PHONE is an early release focused on the phone interface. Some app screens are previews and do not yet provide their full real-world functionality.
+
+| Feature | Current state |
+|:--|:--|
+| Phone interface and navigation | Available |
+| Open phone with **P** | Available |
 | Account-linked Shervan ID | Available |
-| Messages and calls | UI panels only |
-| Contacts | UI panel only; no saved contacts yet |
-| Google and YouTube | UI panels only; no embedded browser or playback |
-| Photos and camera | Not implemented |
-| Phone cases | Preview panel only |
-| Server-wide phone-number registry | Not implemented |
+| Messages, calls and contacts | Preview interfaces |
+| Google and YouTube | Preview interfaces; no browsing or playback |
+| Camera and photos | Not available yet |
+| Phone cases | Preview only |
+| Unique server-assigned phone numbers | Not available yet |
 
-**Shervan ID:** the current prototype derives a stable identifier from the Minecraft account UUID. It is not yet the planned random nine-digit number. Offline/cracked account identity protection requires server-side authentication and is not provided by this client-only mod.
+The current Shervan ID is derived from the Minecraft account UUID. It is not the planned random phone number. Offline/cracked-mode identity protection will require server-side authentication.
 
-## INSTALLATION
+## Credits & ownership
 
-1. Install the exact Minecraft version listed beside the JAR.
-2. Install Fabric Loader for that Minecraft version.
-3. Install the matching Fabric API.
-4. Download the matching SP-SHERVAN PHONE JAR from Releases.
-5. Put the JAR in your Minecraft `mods` folder.
-6. Launch the Fabric profile and press **P** in a world.
+**SP-SHERVAN PHONE** is made for the **Shervan SMP** community. Original Shervan SMP branding and project assets are reserved to Shervan SMP.
 
-This is a client-side mod. Each player who wants the phone interface must install it.
-
-## BUILD FROM SOURCE
-
-Use the matching branch for the Minecraft version you want to build. The 26.x branches use Java 25. The 1.21.11 branch targets Java 21 bytecode and uses the current Loom build runtime.
-
-```bash
-git clone https://github.com/lauuamty/strength-smp-phone-26-3.git
-cd strength-smp-phone-26-3
-gradle build
-```
-
-The compiled JAR is written to `build/libs/`. GitHub Actions runs a build for each supported branch.
-
-## PROJECT NOTES
-
-This is an early UI release. App panels are not finished online services. Real messaging, voice/video calls, embedded browsing and video playback, camera capture, and player-to-player contact delivery need additional integrations and server-side infrastructure.
-
-## CREDITS & OWNERSHIP
-
-**SP-SHERVAN PHONE** is the Shervan SMP edition. Original Shervan SMP branding and project assets are reserved to Shervan SMP.
-
-PhoneLink is credited to **kagaries** where applicable. Any PhoneLink code incorporated into a distribution must retain its original MIT copyright and license notices.
+PhoneLink is credited to **kagaries** where applicable. Any incorporated PhoneLink code retains its original MIT license and copyright notices.
 
 ---
 
 <div align="center">
 
-**SHERVAN SMP** · Built for the community.
+**SHERVAN SMP**  
+*Made for the community.*
 
 </div>
