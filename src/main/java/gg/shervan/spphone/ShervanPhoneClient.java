@@ -1,22 +1,31 @@
 package gg.shervan.spphone;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
-import net.minecraft.client.option.KeyBinding;
-import net.minecraft.client.util.InputUtil;
-import org.lwjgl.glfw.GLFW;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.resources.Identifier;
 
 public final class ShervanPhoneClient implements ClientModInitializer {
-    private KeyBinding openPhone;
-    @Override public void onInitializeClient() {
-        openPhone = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-            "key.sp_shervan_phone.open", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_P,
-            "category.sp_shervan_phone"));
+    private static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(
+        Identifier.fromNamespaceAndPath("sp_shervan_phone", "main")
+    );
+    private KeyMapping openPhone;
+
+    @Override
+    public void onInitializeClient() {
+        openPhone = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+            "key.sp_shervan_phone.open",
+            InputConstants.Type.KEYBOARD,
+            InputConstants.KEY_P,
+            CATEGORY
+        ));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            while (openPhone.wasPressed()) {
-                if (client.currentScreen == null && client.player != null)
-                    client.setScreen(new PhoneScreen());
+            while (openPhone.consumeClick()) {
+                if (client.player != null && client.screen == null) {
+                    client.setScreenAndShow(new PhoneScreen());
+                }
             }
         });
     }
